@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import {Dispatch, SetStateAction, useState, useEffect } from "react";
 import { FaSave, FaTimes, FaChevronDown, FaSearch } from "react-icons/fa";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -26,8 +26,8 @@ function AssignedToField({
 }: {
   users: User[];
   loadingUsers: boolean;
-  formData: any;
-  setFormData: (val: any) => void;
+  formData: Task;
+  setFormData: Dispatch<SetStateAction<Task>>; 
   initialUser?: string;
   initialId?: string | number;
 }) {
@@ -109,14 +109,15 @@ export default function TaskForm({
   const [submitting, setSubmitting] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
-  const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    assignedTo: "",
-    dueDate: "",
-    priority: "normal",
-    status: "to-do",
-  });
+  const [formData, setFormData] = useState<Task>({
+  id: "",
+  title: "",
+  description: "",
+  assignedTo: "", 
+  dueDate: "",
+  priority: "normal",
+  status: "to-do",
+});
 
   const fetchUsers = async () => {
     try {
@@ -139,6 +140,7 @@ export default function TaskForm({
   useEffect(() => {
     if (task) {
       setFormData({
+        id: task.id,
         title: task.title || "",
         description: task.description || "",
         assignedTo: task.assignedUser?.id?.toString() || "",
